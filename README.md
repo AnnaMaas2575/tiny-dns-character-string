@@ -30,3 +30,10 @@ A character-string is limited to 255 bytes. `encodeCharString` throws a `CharStr
 - `encodeCharStrings(values)` — encodes an array of values into one `Uint8Array` by concatenating their character-string encodings. Throws `CharStringError` if `values` is not an array or any element exceeds 255 bytes.
 - `decodeCharStrings(input, offset = 0, count = null)` — returns `{ values, next }`. If `count` is `null`, it decodes until the end of `input`; otherwise it decodes exactly `count` character-strings and throws `CharStringError` if fewer are available.
 - `CharStringError` — the error class thrown for all invalid input.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
